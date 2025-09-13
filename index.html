@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal portfolio showcasing skills, projects, and professional information">
+    <meta name="keywords" content="portfolio, web developer, frontend, backend, full stack">
+    <meta name="author" content="Your Name">
+    
+    <title>Krish - Portfolio</title>
+    
+    <!-- Bootstrap CSS (Replit theme) -->
+    <link rel="stylesheet" href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Embedded Custom CSS -->
+    <style>
+        /* Custom CSS from custom.css */
+        /* General Styles */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .title-underline {
+            height: 4px;
+            width: 70px;
+            background-color: var(--bs-primary);
+            margin: 15px auto 30px;
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            background-color: var(--bs-dark);
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7));
+            z-index: 1;
+        }
+
+        .hero-section .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .animated-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .animated-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+            }
+            50% {
+                transform: translateY(-20px) translateX(15px);
+            }
+            100% {
+                transform: translateY(0) translateX(0);
+            }
+        }
+
+        /* About Section */
+        .profile-image {
+            max-width: 250px;
+            border: 5px solid var(--bs-primary);
+            transition: all 0.3s ease;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+            border-color: var(--bs-info);
+        }
+
+        /* Skills Section */
+        .skill-item {
+            margin-bottom: 20px;
+        }
+
+        .progress {
+            height: 10px;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .progress-bar {
+            transition: width 1.5s ease-in-out;
+        }
+
+        /* Projects Section */
+        .project-card {
+            transition: all 0.3s ease;
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .project-card .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .technology-stack {
+            margin-top: 15px;
+        }
+
+        .technology-stack .badge {
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+
+        /* Resume Section */
+        .resume-item {
+            padding: 0 0 20px 20px;
+            margin-top: -2px;
+            border-left: 2px solid var(--bs-primary);
+            position: relative;
+        }
+
+        .resume-item h4 {
+            line-height: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--bs-light);
+        }
+
+        .resume-item h5 {
+            font-size: 16px;
+            padding: 5px 10px;
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.1);
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+
+        .resume-item::before {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-radius: 50px;
+            left: -9px;
+            top: 0;
+            background: var(--bs-dark);
+            border: 2px solid var(--bs-primary);
+        }
+
+        /* Contact Section */
+        .contact-icon {
+            color: var(--bs-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+        }
+
+        .social-icon {
+            color: var(--bs-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            color: var(--bs-primary);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            section {
+                padding: 80px 0;
+            }
+            
+            .hero-section {
+                text-align: center;
+            }
+            
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-section h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            section {
+                padding: 60px 0;
+            }
+            
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-section h2 {
+                font-size: 1.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Custom animations from animation.css */
+        /* Typing animation for hero section */
+        .typing-text {
+            overflow: hidden;
+            border-right: .15em solid var(--bs-primary);
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: .1em;
+            animation: 
+                typing 3.5s steps(40, end),
+                blink-caret .75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--bs-primary); }
+        }
+
+        /* Hover effects for project cards */
+        .project-card {
+            transition: all 0.5s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Enhanced skill bars */
+        .skill-item:hover .progress-bar {
+            background-color: var(--bs-info) !important;
+            transition: all 0.3s ease;
+        }
+
+        /* Animated social icons */
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            transform: rotate(360deg) scale(1.2);
+            color: var(--bs-info);
+        }
+
+        /* Particle effect for sections */
+        .particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        /* Modern scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+        }
+
+        .scroll-indicator .mouse {
+            width: 30px;
+            height: 50px;
+            border: 2px solid var(--bs-light);
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .scroll-indicator .mouse:after {
+            content: "";
+            position: absolute;
+            width: 6px;
+            height: 12px;
+            background: var(--bs-light);
+            left: 50%;
+            top: 10px;
+            transform: translateX(-50%);
+            border-radius: 3px;
+            animation: scrollWheel 2s infinite;
+        }
+
+        @keyframes scrollWheel {
+            0% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(25px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">Portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#resume">Resume</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Header/Home Section -->
+        <section id="home" class="hero-section d-flex align-items-center text-white">
+            <div class="container text-center">
+                <h1 class="display-1 fw-bold mb-3 typing-text">Full Stack Developer</h1>
+                <h2 class="display-6 mb-5">Crafting digital experiences with clean, efficient code</h2>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-lg btn-primary me-3">View My Work</a>
+                    <a href="#contact" class="btn btn-lg btn-outline-light">Get In Touch</a>
+                </div>
+            </div>
+            <!-- Scroll indicator -->
+            <div class="scroll-indicator">
+                <div class="mouse"></div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-5">
+            <div class="container">
+                <div class="section-title text-center mb-5">
+                    <h2>About Me</h2>
+                    <div class="title-underline"></div>
+                </div>
+                <div class="row align-items-center">
+                    <div class="col-lg-4 mb-4 mb-lg-0">
+                        <div class="profile-image-container mb-4 text-center">
+                            <img src="./paspassport_photo.jpg" alt="Profile Picture" class="img-fluid rounded-circle profile-image">
+                        </div>
+                    </div>
+                    <div class="col-lg-8">
+                        <h3>Who I Am</h3>
+                        <p class="lead">I'm a passionate Full Stack Developer with expertise in creating responsive and user-friendly web applications.</p>
+                        <p>With a strong foundation in both frontend and backend technologies, I enjoy solving complex problems and bringing ideas to life through code. I believe in writing clean, maintainable code and constantly strive to learn new technologies to improve my skills.</p>
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><strong><i class="fas fa-user me-2"></i>Name:</strong> Your Name</li>
+                                    <li class="mb-2"><strong><i class="fas fa-map-marker-alt me-2"></i>Location:</strong> Your Location</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><strong><i class="fas fa-envelope me-2"></i>Email:</strong> youremail@example.com</li>
+                                    <li class="mb-2"><strong><i class="fas fa-briefcase me-2"></i>Experience:</strong> 5+ Years</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-5 bg-dark text-white">
+            <div class="container">
+                <div class="section-title text-center mb-5">
+                    <h2>My Skills</h2>
+                    <div class="title-underline"></div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="skill-category mb-5">
+                            <h3>Frontend Development</h3>
+                            <div class="skill-item mb-4">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span>HTML5/CSS3</span>
+                                    <span>95%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-primary" role="progressbar" style="width: 95%" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item mb-4">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span>JavaScript</span>
+                                    <span>90%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-primary" role="progressbar" style="width: 90%" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item mb-4">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span>React</span>
+                                    <span>85%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-primary" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item mb-4">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span>Bootstrap</span>
+                                    <span>95%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-primary" role="progressbar" style="width: 95%" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="skill-category mb-5">
+                            <h3>Backend Development</h3>
+                            <div class="skill-item mb-4">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span>Python</span>
+                                    <span>90%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-primary" role="progressbar" style="width: 90%" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item mb-4">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span>Flask</span>
+                                    <span>85%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-primary" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item mb-4">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span>SQL</span>
+                                    <span>80%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-primary" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item mb-4">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span>Node.js</span>
+                                    <span>75%</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-primary" role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-12 text-center">
+                        <h3 class="mb-4">Additional Skills</h3>
+                        <div class="d-flex flex-wrap justify-content-center">
+                            <span class="badge bg-secondary m-2 p-2">Git</span>
+                            <span class="badge bg-secondary m-2 p-2">Docker</span>
+                            <span class="badge bg-secondary m-2 p-2">RESTful APIs</span>
+                            <span class="badge bg-secondary m-2 p-2">AWS</span>
+                            <span class="badge bg-secondary m-2 p-2">MongoDB</span>
+                            <span class="badge bg-secondary m-2 p-2">UI/UX Design</span>
+                            <span class="badge bg-secondary m-2 p-2">Agile/Scrum</span>
+                            <span class="badge bg-secondary m-2 p-2">Jest</span>
+                            <span class="badge bg-secondary m-2 p-2">Responsive Design</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-5">
+            <div class="container">
+                <div class="section-title text-center mb-5">
+                    <h2>My Projects</h2>
+                    <div class="title-underline"></div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="card project-card h-100">
+                            <img src="./project-1.png" class="card-img-top" alt="E-commerce Website">
+                            <div class="card-body">
+                                <h5 class="card-title">E-commerce Website</h5>
+                                <p class="card-text">A fully responsive e-commerce platform with shopping cart functionality, user authentication, and payment processing.</p>
+                                <div class="technology-stack">
+                                    <span class="badge bg-primary">React</span>
+                                    <span class="badge bg-primary">Node.js</span>
+                                    <span class="badge bg-primary">MongoDB</span>
+                                    <span class="badge bg-primary">Express</span>
+                                </div>
+                            </div>
+                            <div class="card-footer d-flex justify-content-between">
+                                <a href="#" class="btn btn-outline-primary">Live Demo</a>
+                                <a href="#" class="btn btn-outline-secondary">Code</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card project-card h-100">
+                            <img src="./project-2.png" class="card-img-top" alt="Task Management App">
+                            <div class="card-body">
+                                <h5 class="card-title">Task Management App</h5>
+                                <p class="card-text">A feature-rich task management application with drag-and-drop functionality, task categories, and deadline notifications.</p>
+                                <div class="technology-stack">
+                                    <span class="badge bg-primary">Vue.js</span>
+                                    <span class="badge bg-primary">Flask</span>
+                                    <span class="badge bg-primary">SQLite</span>
+                                    <span class="badge bg-primary">RESTful API</span>
+                                </div>
+                            </div>
+                            <div class="card-footer d-flex justify-content-between">
+                                <a href="#" class="btn btn-outline-primary">Live Demo</a>
+                                <a href="#" class="btn btn-outline-secondary">Code</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card project-card h-100">
+                            <img src="./project-3.png" class="card-img-top" alt="Weather Dashboard">
+                            <div class="card-body">
+                                <h5 class="card-title">Weather Dashboard</h5>
+                                <p class="card-text">A weather application providing current conditions and forecasts using real-time data from a weather API.</p>
+                                <div class="technology-stack">
+                                    <span class="badge bg-primary">JavaScript</span>
+                                    <span class="badge bg-primary">Bootstrap</span>
+                                    <span class="badge bg-primary">OpenWeather API</span>
+                                    <span class="badge bg-primary">Chart.js</span>
+                                </div>
+                            </div>
+                            <div class="card-footer d-flex justify-content-between">
+                                <a href="#" class="btn btn-outline-primary">Live Demo</a>
+                                <a href="#" class="btn btn-outline-secondary">Code</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resume Section -->
+        <section id="resume" class="py-5 bg-dark text-white">
+            <div class="container">
+                <div class="section-title text-center mb-5">
+                    <h2>My Resume</h2>
+                    <div class="title-underline"></div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <h3>Education</h3>
+                        <div class="resume-item">
+                            <h4>Bachelor of Science in Computer Science</h4>
+                            <h5>2014 - 2018</h5>
+                            <p><em>University Name, Location</em></p>
+                            <p>Graduated with honors. Focused on web development, database systems, and software engineering.</p>
+                        </div>
+                        <div class="resume-item">
+                            <h4>Web Development Bootcamp</h4>
+                            <h5>2019</h5>
+                            <p><em>Coding Academy, Location</em></p>
+                            <p>Intensive 12-week program focused on modern web technologies and frameworks.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <h3>Professional Experience</h3>
+                        <div class="resume-item">
+                            <h4>Senior Web Developer</h4>
+                            <h5>2021 - Present</h5>
+                            <p><em>Company Name, Location</em></p>
+                            <ul>
+                                <li>Led development of company's flagship web application</li>
+                                <li>Implemented performance optimizations resulting in 40% faster load times</li>
+                                <li>Mentored junior developers and conducted code reviews</li>
+                            </ul>
+                        </div>
+                        <div class="resume-item">
+                            <h4>Full Stack Developer</h4>
+                            <h5>2018 - 2021</h5>
+                            <p><em>Company Name, Location</em></p>
+                            <ul>
+                                <li>Developed and maintained client websites and web applications</li>
+                                <li>Collaborated with designers and project managers to meet client needs</li>
+                                <li>Built RESTful APIs and integrated third-party services</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <a href="./IT_Student_Resume.pdf" class="btn btn-lg btn-primary" target="_blank">
+                        <i class="fas fa-download me-2"></i>Download Full Resume
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-5">
+            <div class="container">
+                <div class="section-title text-center mb-5">
+                    <h2>Get In Touch</h2>
+                    <div class="title-underline"></div>
+                </div>
+                <div class="row">
+                    <div class="col-md-5 mb-4 mb-md-0">
+                        <h3>Contact Information</h3>
+                        <p class="lead">Feel free to reach out to me for collaboration, job opportunities, or just to say hello!</p>
+                        <div class="contact-info mt-4">
+                            <div class="d-flex mb-3">
+                                <div class="contact-icon me-3">
+                                    <i class="fas fa-map-marker-alt fa-2x"></i>
+                                </div>
+                                <div>
+                                    <h5>Location</h5>
+                                    <p>City, State, Country</p>
+                                </div>
+                            </div>
+                            <div class="d-flex mb-3">
+                                <div class="contact-icon me-3">
+                                    <i class="fas fa-envelope fa-2x"></i>
+                                </div>
+                                <div>
+                                    <h5>Email</h5>
+                                    <p>youremail@example.com</p>
+                                </div>
+                            </div>
+                            <div class="d-flex mb-3">
+                                <div class="contact-icon me-3">
+                                    <i class="fas fa-phone fa-2x"></i>
+                                </div>
+                                <div>
+                                    <h5>Phone</h5>
+                                    <p>+1 (123) 456-7890</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="social-links mt-4">
+                            <a href="#" class="social-icon me-3"><i class="fab fa-github fa-2x"></i></a>
+                            <a href="#" class="social-icon me-3"><i class="fab fa-linkedin fa-2x"></i></a>
+                            <a href="#" class="social-icon me-3"><i class="fab fa-twitter fa-2x"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="card">
+                            <div class="card-body">
+                                <h3 class="card-title mb-4">Send Me a Message</h3>
+                                <form id="contactForm">
+                                    <div class="mb-3">
+                                        <label for="name" class="form-label">Your Name</label>
+                                        <input type="text" class="form-control" id="name" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">Your Email</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="subject" class="form-label">Subject</label>
+                                        <input type="text" class="form-control" id="subject" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="message" class="form-label">Message</label>
+                                        <textarea class="form-control" id="message" rows="5" required></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100">Send Message</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-center text-white py-4">
+        <div class="container">
+            <div class="
+row">
+                <div class="col-md-12">
+                    <div class="social-links mb-3">
+                        <a href="https://github.com/" target="_blank" class="social-icon">
+                            <i class="fab fa-github fa-2x mx-2"></i>
+                        </a>
+                        <a href="https://linkedin.com/" target="_blank" class="social-icon">
+                            <i class="fab fa-linkedin fa-2x mx-2"></i>
+                        </a>
+                        <a href="https://twitter.com/" target="_blank" class="social-icon">
+                            <i class="fab fa-twitter fa-2x mx-2"></i>
+                        </a>
+                    </div>
+                    <p>© 2023 Personal Portfolio. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Embedded JavaScript (combined animation.js and main.js) -->
+    <script>
+        // From animation.js
+        document.addEventListener('DOMContentLoaded', function() {
+            createAnimatedBackground();
+        });
+
+        function createAnimatedBackground() {
+            const heroSection = document.querySelector('.hero-section');
+            if (!heroSection) return;
+            
+            const animatedBg = document.createElement('div');
+            animatedBg.classList.add('animated-bg');
+            heroSection.appendChild(animatedBg);
+            
+            const colors = ['#3498db', '#2ecc71', '#e74c3c', '#f39c12', '#9b59b6'];
+            const circleCount = 15;
+            
+            for (let i = 0; i < circleCount; i++) {
+                createAnimatedCircle(animatedBg, colors, i);
+            }
+        }
+
+        function createAnimatedCircle(parent, colors, index) {
+            const circle = document.createElement('div');
+            circle.classList.add('animated-circle');
+            
+            const size = Math.floor(Math.random() * 150) + 50;
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const left = Math.floor(Math.random() * 100);
+            const top = Math.floor(Math.random() * 100);
+            
+            circle.style.width = `${size}px`;
+            circle.style.height = `${size}px`;
+            circle.style.backgroundColor = color;
+            circle.style.left = `${left}%`;
+            circle.style.top = `${top}%`;
+            
+            circle.style.animationDelay = `${index * 0.5}s`;
+            circle.style.animationDuration = `${Math.floor(Math.random() * 5) + 8}s`;
+            
+            parent.appendChild(circle);
+        }
+
+        // From main.js
+        document.addEventListener('DOMContentLoaded', function() {
+            initNavbarScroll();
+            initSmoothScrolling();
+            initProgressBars();
+            initContactForm();
+        });
+
+        function initNavbarScroll() {
+            const navbar = document.querySelector('.navbar');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('navbar-scrolled', 'shadow-sm');
+                } else {
+                    navbar.classList.remove('navbar-scrolled', 'shadow-sm');
+                }
+            });
+        }
+
+        function initSmoothScrolling() {
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    
+                    if (targetId.startsWith('#') && targetId.length > 1) {
+                        e.preventDefault();
+                        
+                        const targetSection = document.querySelector(targetId);
+                        
+                        if (targetSection) {
+                            const navbarToggler = document.querySelector('.navbar-toggler');
+                            const navbarCollapse = document.querySelector('.navbar-collapse');
+                            
+                            if (navbarCollapse.classList.contains('show')) {
+                                navbarToggler.click();
+                            }
+                            
+                            window.scrollTo({
+                                top: targetSection.offsetTop - 60,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        }
+
+        function initProgressBars() {
+            const progressBars = document.querySelectorAll('.progress-bar');
+            const options = {
+                threshold: 0.5
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const progressBar = entry.target;
+                        const width = progressBar.getAttribute('aria-valuenow') + '%';
+                        
+                        progressBar.style.width = '0%';
+                        
+                        setTimeout(() => {
+                            progressBar.style.width = width;
+                        }, 100);
+                        
+                        observer.unobserve(progressBar);
+                    }
+                });
+            }, options);
+            
+            progressBars.forEach(progressBar => {
+                observer.observe(progressBar);
+            });
+        }
+
+        function initContactForm() {
+            const contactForm = document.querySelector('#contact form');
+            
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const name = document.getElementById('name').value;
+                    const email = document.getElementById('email').value;
+                    const subject = document.getElementById('subject').value;
+                    const message = document.getElementById('message').value;
+                    
+                    alert(`Thank you, ${name}! Your message has been received. I'll get back to you soon.`);
+                    
+                    contactForm.reset();
+                });
+            }
+        }
+    </script>
+</body>
+</html>

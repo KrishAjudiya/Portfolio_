@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <!-- Background -->
+  <rect width="800" height="400" fill="#2c3e50" />
+  
+  <!-- E-commerce concept illustration -->
+  <g transform="translate(100, 50)">
+    <!-- Shopping cart icon -->
+    <circle cx="300" cy="150" r="120" fill="#3498db" opacity="0.8" />
+    <path d="M240,150 L270,150 L290,110 L390,110 L410,150 L440,150 L410,90 L270,90 Z" fill="#ecf0f1" />
+    <path d="M280,150 L260,210 L420,210 L400,150 Z" fill="#ecf0f1" />
+    <circle cx="300" cy="230" r="15" fill="#ecf0f1" />
+    <circle cx="380" cy="230" r="15" fill="#ecf0f1" />
+    
+    <!-- Product cards -->
+    <rect x="50" y="70" width="80" height="100" rx="5" fill="#e74c3c" />
+    <rect x="60" y="80" width="60" height="60" fill="#ecf0f1" />
+    <rect x="60" y="150" width="60" height="10" fill="#ecf0f1" />
+    
+    <rect x="150" y="70" width="80" height="100" rx="5" fill="#2ecc71" />
+    <rect x="160" y="80" width="60" height="60" fill="#ecf0f1" />
+    <rect x="160" y="150" width="60" height="10" fill="#ecf0f1" />
+    
+    <rect x="470" y="70" width="80" height="100" rx="5" fill="#f39c12" />
+    <rect x="480" y="80" width="60" height="60" fill="#ecf0f1" />
+    <rect x="480" y="150" width="60" height="10" fill="#ecf0f1" />
+    
+    <rect x="570" y="70" width="80" height="100" rx="5" fill="#9b59b6" />
+    <rect x="580" y="80" width="60" height="60" fill="#ecf0f1" />
+    <rect x="580" y="150" width="60" height="10" fill="#ecf0f1" />
+  </g>
+  
+  <!-- Text at bottom -->
+  <text x="400" y="320" font-family="Arial" font-size="24" fill="#ecf0f1" text-anchor="middle">E-commerce Website</text>
+  <text x="400" y="350" font-family="Arial" font-size="18" fill="#bdc3c7" text-anchor="middle">Online Shopping Platform</text>
+</svg>
